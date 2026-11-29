@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f5f9; color: #1c2533; }
+main { max-width: 780px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin: 0; color: #16365c; }
+h2 { margin-top: 0; font-size: 1.1rem; }
+.sub { color: #5b6678; }
+.card { background: #fff; border-radius: 10px; padding: 18px; margin-top: 16px; box-shadow: 0 1px 4px #0001; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.stat { background: #16365c; color: #fff; border-radius: 10px; padding: 12px; text-align: center; }
+.stat strong { display: block; font-size: 1.5rem; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+input, select, textarea, button { font: inherit; padding: 8px 10px; border: 1px solid #c5ccd8; border-radius: 6px; }
+button { background: #1f5fbf; border-color: #1f5fbf; color: #fff; cursor: pointer; }
+button.secondary { background: #fff; color: #1f5fbf; }
+button.danger { background: #fff; border-color: #b3261e; color: #b3261e; }
+.wide { grid-column: 1 / -1; }
+.actions, .filters, .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters input { flex: 1; min-width: 180px; }
+#message { color: #b3261e; margin-bottom: 0; }
+ul { list-style: none; padding: 0; margin-bottom: 0; }
+li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid #e3e7ee; }
+li p { margin: 4px 0 0; color: #5b6678; font-size: .9rem; overflow-wrap: anywhere; }
+li > div:first-child { flex: 1; min-width: 200px; }
+.badge { margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #e5edfb; font-size: .8rem; }
+.badge.Offer { background: #dcf3e1; }
+.badge.Rejected { background: #fbe3e1; }
+@media (max-width: 520px) { form { grid-template-columns: 1fr; } }

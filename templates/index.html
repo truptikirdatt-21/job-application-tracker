@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Job Application Tracker</h1>
+    <p class="sub">Keep every application, status and note in one place.</p>
+
+    <section id="stats" class="stats" aria-label="Summary"></section>
+
+    <section class="card">
+      <h2 id="form-title">Add application</h2>
+      <form id="form">
+        <label>Company <input name="company" maxlength="100" required></label>
+        <label>Role <input name="role" maxlength="100" required></label>
+        <label>Status
+          <select name="status">
+            {% for s in statuses %}<option>{{ s }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Applied on <input type="date" name="applied_on" required></label>
+        <label class="wide">Notes <textarea name="notes" maxlength="500" rows="2"></textarea></label>
+        <div class="wide actions">
+          <button type="submit" id="save">Add</button>
+          <button type="button" id="cancel" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+      <p id="message" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search company or role" aria-label="Search">
+        <select id="filter" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          {% for s in statuses %}<option>{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+      <ul id="list"></ul>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
