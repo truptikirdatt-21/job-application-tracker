@@ -66,13 +66,3 @@ If the site shows an error, read the **Error log** on the Web tab.
 | DELETE | /api/applications/<id> | Delete |
 | GET | /api/stats | Counts by status |
 
-## Limitations
-There is no login. Clearing browser cookies or switching devices starts an empty list.
-
-## Interview questions to prepare
-1. **What happens when you click Add?** JavaScript sends the form as JSON with `fetch`; Flask validates it, inserts a row and returns it with status 201; the page reloads the list.
-2. **How do you prevent SQL injection?** User values are passed as query parameters, never joined into the SQL text.
-3. **How do you prevent cross-site scripting?** The page shows user text with `textContent`, not `innerHTML`.
-4. **How are users kept separate?** Each browser gets a UUID in a signed cookie, and every query filters by it.
-5. **Why SQLite?** It is a single file with no server, which suits a small app. A larger app would use MySQL or PostgreSQL.
-6. **What would you add next?** User login, CSV export and interview reminders.
